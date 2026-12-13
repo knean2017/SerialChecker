@@ -8,10 +8,11 @@ def read_schedule():
         line = line.strip()
         if line == "":
             continue
-        if line == "T":
+        if line.upper() == "T":
             t += 1
             continue
         time, action = line.split(",")
+        action = action.replace(" ", "").upper()
         kind = action[:action.index("(")]
         item = action[action.index("(") + 1:action.index(")")]
         ops.append((int(time), t, kind, item))
